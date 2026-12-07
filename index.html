@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>食品保质期计算器</title>
+    <meta name="description" content="输入生产日期和保质期，立即得到保质期至日期。" />
+    <meta name="theme-color" content="#0f766e" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111413" media="(prefers-color-scheme: dark)" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="保质期" />
+
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" href="./assets/icons/icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1 class="app__title">食品保质期计算器</h1>
+
+      <section class="card" aria-label="计算参数">
+        <div class="field">
+          <label class="field__label" for="productionDate">生产日期</label>
+          <input
+            id="productionDate"
+            class="field__input"
+            type="date"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="duration">保质期</label>
+          <div class="duration">
+            <input
+              id="duration"
+              class="field__input duration__input"
+              type="text"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              maxlength="4"
+              placeholder="请输入"
+              autocomplete="off"
+              enterkeyhint="done"
+              aria-describedby="durationError"
+            />
+            <div class="segmented" role="radiogroup" aria-label="保质期单位">
+              <label class="segmented__item">
+                <input type="radio" name="unit" value="days" checked />
+                <span>天</span>
+              </label>
+              <label class="segmented__item">
+                <input type="radio" name="unit" value="months" />
+                <span>月</span>
+              </label>
+            </div>
+          </div>
+          <p id="durationError" class="field__error" role="alert" hidden></p>
+        </div>
+      </section>
+
+      <section id="result" class="result" aria-live="polite" hidden>
+        <p class="result__label">保质期至</p>
+        <p id="resultDate" class="result__date"></p>
+        <p id="resultRule" class="result__rule"></p>
+      </section>
+
+      <div class="actions">
+        <button id="copyBtn" class="btn btn--primary" type="button" disabled>复制结果</button>
+        <button id="resetBtn" class="btn btn--ghost" type="button">重置</button>
+      </div>
+
+      <p class="footnote">
+        按加法口径计算，生产当天不计入。正式标注前，请与企业标签规则及适用食品标准核对。
+      </p>
+
+      <noscript>
+        <p class="field__error">本工具需要启用 JavaScript 才能计算。</p>
+      </noscript>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "shelf-life-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "食品保质期计算器 —— 手机优先的纯前端 PWA",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}
